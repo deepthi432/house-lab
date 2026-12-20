@@ -1,0 +1,8 @@
+name: House CI
+on: push
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Identify the event
+        run: echo "$GITHUB_EVENT_NAME $GITHUB_REF"
