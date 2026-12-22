@@ -1,36 +1,26 @@
+
 name: House CI
+
 on:
   push:
-    branches: [main, 'feature/**']
+    branches: [main]
   pull_request:
     branches: [main]
   workflow_dispatch:
-jobs:
-  inspect:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Identify the event
-        run: echo "$GITHUB_EVENT_NAME $GITHUB_REF"
-      - run: pwd && ls -la
-      - run: cat /etc/os-release
-      - uses: actions/checkout@v6
-      - run: ls -la
-      - run: echo ready > marker.txt
-      - run: cat marker.txt
-      - run: echo ordinary
-      - if: always()
-        run: echo "Inspect the first error"
-      - uses: actions/upload-artifact@v4
-        with:
-          name: evidence
-          path: marker.txt
-  report:
-    needs: inspect
-    runs-on: ubuntu-latest
-    steps:
-      - run: test ! -f marker.txt
-      - uses: actions/download-artifact@v5
-        with:
-          name: evidence
 
-      - run: cat marker.txt      
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: astral-sh/setup-uv@v10.4.2
+        with:
+          version: '0.13.13'
+
+      - run: uv python install 3.12
+      - run: uv sync --locked
+      - run: uv run --locked python -m unittest discover -s tests -v
