@@ -1,2 +1,3 @@
 def predict_price(area: int, bedrooms: int) -> int:
-    return area * 500 + bedrooms * 200000
+    """Estimate house price from area and bedrooms."""
+    return area * 5000 + bedrooms * 200000
