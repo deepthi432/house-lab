@@ -34,6 +34,9 @@ jobs:
       - run: curl -fsS --retry 10 --retry-connrefused --retry-delay 1 http://127.0.0.1:8000/health
       - run: curl -fsS http://127.0.0.1:8000/ | grep -q 'id="estimate"'
       - if: failure()
-        run: docker logs smoke
+        run: |
+          docker ps -a
+          docker inspect smoke
+          docker logs smoke
       - if: always()
         run: docker rm -f smoke || true    
