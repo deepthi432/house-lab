@@ -5,6 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>House Lab</title>
   <link rel="stylesheet" href="/style.css">
+  <!-- Clerk UI bundle -->
+  <script defer crossorigin="anonymous"
+   src="https://guiding-stork-9672.clerk.accounts.dev/npm/@clerk/ui@1/dist/ui.browser.js"></script>
+
+<!-- ClerkJS browser SDK -->
+  <script defer crossorigin="anonymous" data-clerk-publishable-key="pk_test_Z3VpZGluZy1zdG9yay05NjcyLmNsZXJrLmFjY291bnRzLmRldiQ"
+   src="https://guiding-stork-9672.clerk.accounts.dev/npm/@clerk/clerk-js@6/dist/clerk.browser.js"></script>
+
+<!-- Our app's session UI -->
+  <script defer src="/auth.js"></script>
   <script defer src="/script.js"></script>
 </head>
 <body>
@@ -13,7 +23,9 @@
   <!-- Teaching example only. --> 
   <h1>House estimate in rupees</h1>
   <p>Explore a fictional pricing rule with two inputs.</p>
-  <form id="estimate">
+  <div id="account"></div>
+  <div id="login"></div>
+  <form id="estimate" hidden>
     <label>Floor area (sq ft)<input name="area" type="number" min="1" max="100000" required value="1000"></label>
     <label>Bedrooms<input name="bedrooms" type="number" min="0" max="50" required value="2"></label>
     <button>Estimate price</button>
